@@ -1,0 +1,53 @@
+<!--
+  SPDX-License-Identifier: Tom05ivier-commits-1.0
+  Copyright (c) 2026 Tomi vier
+  Lisensi: Tom05ivier-commits v1.0 — lihat file LICENSE di root proyek.
+-->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penyimpanan Online — IT Agenty</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Penyimpanan Online</h1>
+      <p class="sub">IT Agenty · Infinity — penyimpanan web lokal, loopback saja, tanpa koneksi keluar.</p>
+    </header>
+
+    <section class="panel" aria-label="Navigasi">
+      <div class="row">
+        <button id="up" type="button" title="Naik satu direktori">↑ Naik</button>
+        <span class="crumb">Lokasi: <strong id="crumb">/</strong></span>
+        <button id="refresh" type="button">Muat ulang</button>
+      </div>
+      <div class="row">
+        <input id="folder-name" type="text" placeholder="Nama folder baru" aria-label="Nama folder baru">
+        <button id="mkdir" type="button">Buat folder</button>
+        <input id="file-input" type="file" aria-label="Berkas untuk diunggah">
+        <button id="upload" type="button" disabled>Unggah</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="panel" aria-label="Daftar berkas">
+      <table>
+        <thead>
+          <tr><th>Nama</th><th>Jenis</th><th>Ukuran</th><th>Diubah</th><th>Aksi</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>Kosong.</p>
+    </section>
+
+    <footer>
+      Lisensi Tom05ivier-commits-1.0 · Pemilik Tomi vier ·
+      <a href="/capabilities">/capabilities</a> · <a href="/health">/health</a>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

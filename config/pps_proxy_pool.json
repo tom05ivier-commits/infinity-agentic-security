@@ -1,0 +1,28 @@
+{
+  "SPDX-License-Identifier": "Tom05ivier-commits-1.0",
+  "Copyright": "Copyright (c) 2026 Tomi vier",
+  "owner": "Tomi vier",
+  "license": "GPL-3.0",
+  "license_note": "Lisensi pihak ketiga dipertahankan penuh di third-party/pps/LICENSE; tidak dihapus atau diganti.",
+  "name": "BytesNomad/pps proxy pool",
+  "upstream": "https://github.com/BytesNomad/pps",
+  "commit": "0a5ac3a6e8a0dbc0db719eccd404dcec1c390c07",
+  "path": "third-party/pps",
+  "files": 69,
+  "skipped_binaries": [
+    "assets/GeoLite2-City.mmdb",
+    "assets/proxy.jpg",
+    "docs/fast.png",
+    "docs/speedtest.png"
+  ],
+  "status": "TERPASANG",
+  "mode": "SOURCE_ONLY",
+  "build": "Go 1.14 dan PostgreSQL diperlukan di host; tidak tersedia di workspace ini.",
+  "server": false,
+  "supervisor_service": null,
+  "external_network": false,
+  "credentials": false,
+  "cli": "./pps-cli",
+  "tom05_flag": "tom05 --pps",
+  "catatan": "Instalasi sumber read-only. Tidak menjalankan crawler, tidak membuka jaringan, tidak membaca kredensial."
+}
