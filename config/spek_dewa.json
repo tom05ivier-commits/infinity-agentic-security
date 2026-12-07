@@ -1,0 +1,68 @@
+{
+  "_meta": {
+    "SPDX-License-Identifier": "Tom05ivier-commits-1.0",
+    "Copyright": "(c) 2026 Tomi vier",
+    "keterangan": "Profil padanan lokal 'Spek Dewa'. Bukan salinan dan bukan pemasangan plugin DSH pihak ketiga."
+  },
+  "nama": "Spek Dewa — padanan lokal IT Agenty",
+  "versi": "1.0.0",
+  "sumber": "Dirumuskan dari katalog dan laporan workspace yang sudah ada.",
+  "integrasi_resmi": false,
+  "plugin_pihak_ketiga": false,
+  "koneksi_keluar": false,
+  "kunci_dibaca": false,
+  "server_baru": false,
+  "lapisan": {
+    "jembatan": {
+      "mode": "lokal-anonim",
+      "provider": "http://127.0.0.1:8772/v1",
+      "model_utama": "opencode/deepseek-v4.1-flash-free",
+      "api_key": false,
+      "catatan": "Padanan untuk dsh-opencode-zen-free mode anonymous: provider loopback, tanpa kunci, tanpa unduhan."
+    },
+    "fallback": {
+      "aktif": true,
+      "maks_ganti": 3,
+      "sumber_urutan": "config/hy4-free-models.json (model aktif)",
+      "catatan": "Padanan untuk dsh-model-fallback: urutan cadangan diambil dari katalog gratis lokal, bukan dari jaringan."
+    },
+    "routing": {
+      "mode": "prediktif-lokal",
+      "cacheHitThresholdPct": 25,
+      "ttftThresholdMs": 5000,
+      "totalLatencyThresholdMs": 15000,
+      "throughputThresholdTps": 70,
+      "cacheTtlMs": 3600000,
+      "stepTtftGraceMs": 2000,
+      "stepThroughputGraceTps": 5,
+      "efek_aktual": false,
+      "catatan": "Padanan untuk dsh-opencode-go-router: ambang dan grace dicatat, tidak menyuntik x-opencode-session."
+    },
+    "effort": {
+      "mode": "otomatis-lokal",
+      "effort_only": true,
+      "pemetaan": {
+        "rutin": "low",
+        "analisis": "high",
+        "kritis": "max"
+      },
+      "efek_aktual": false,
+      "catatan": "Padanan untuk dsh-effort-auto-toggle: tingkatan diambil dari variants model katalog; tidak mengubah prompt."
+    },
+    "warming": {
+      "mode": "deklaratif",
+      "faktor_ttl": 0.9,
+      "jeda_default_ms": 240000,
+      "margin_ms": 60000,
+      "efek_aktual": false,
+      "catatan": "Padanan untuk OpenCode Warming/cache-keepalive: jeda dihitung, tidak memutar ulang permintaan sungguhan."
+    },
+    "proses": {
+      "idle_timeout_ms": 600000,
+      "mcp_maks": 0,
+      "cgroup_memori_mb": 4096,
+      "efek_aktual": false,
+      "catatan": "Rekomendasi OPENCODE_IDLE_TIMEOUT_MS, MCP ringan, dan batas memori; tidak mengubah systemd/cgroup."
+    }
+  }
+}

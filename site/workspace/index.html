@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  SPDX-License-Identifier: Tom05ivier-commits-1.0
+  Copyright (c) 2026 Tomi vier
+  Lisensi: Tom05ivier-commits v1.0 — lihat file LICENSE di root proyek.
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>Mobile Workspace — IT Agenty</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">IT Agenty <span>Mobile Workspace</span></div>
+    <div id="status" class="pill">Memuat status…</div>
+  </header>
+
+  <main>
+    <section id="tab-terminal" class="tab active">
+      <h1>Terminal</h1>
+      <p class="note">Bukan PTY. Perintah dikirim ke antrean responder lokal yang sudah terdaftar; tidak ada shell interpolation dan tidak ada koneksi keluar.</p>
+      <form id="task-form">
+        <label for="task-message">Pesan untuk responder</label>
+        <textarea id="task-message" maxlength="4000" rows="3" placeholder="Contoh: status sistem"></textarea>
+        <label for="task-target">Target</label>
+        <select id="task-target"></select>
+        <button type="submit">Kirim ke antrean</button>
+      </form>
+      <pre id="task-result" class="output">Belum ada pengiriman.</pre>
+      <h2>Output terbaru</h2>
+      <div class="row">
+        <select id="report-name"></select>
+        <button type="button" id="report-load">Muat</button>
+      </div>
+      <pre id="report-output" class="output">Pilih laporan lalu tekan Muat.</pre>
+    </section>
+
+    <section id="tab-changes" class="tab">
+      <h1>Changes</h1>
+      <p class="note">Perubahan git lokal di workspace. Read-only.</p>
+      <div id="changes-summary" class="cards"></div>
+      <pre id="changes-output" class="output">Memuat…</pre>
+    </section>
+
+    <section id="tab-files" class="tab">
+      <h1>Files</h1>
+      <p class="note">Penjelajah berkas workspace. Tidak ada penulisan, symlink, atau akses ke credentials.</p>
+      <div class="row">
+        <input id="file-path" value="." maxlength="240" aria-label="Path direktori" />
+        <button type="button" id="file-go">Buka</button>
+      </div>
+      <ul id="file-list" class="list"></ul>
+      <pre id="file-output" class="output">Ketuk berkas teks untuk pratinjau.</pre>
+    </section>
+
+    <section id="tab-browse" class="tab">
+      <h1>Browse</h1>
+      <p class="note">Layanan lokal yang terdaftar di supervisor. Ini daftar port untuk port-forward SSH dari perangkat, bukan proxy publik.</p>
+      <div id="port-summary" class="cards"></div>
+      <ul id="port-list" class="list"></ul>
+    </section>
+
+    <section id="tab-swarm" class="tab">
+      <h1>Swarm</h1>
+      <p class="note">Responder antrean chat yang menjalankan tugas. Model hanya mengirim pesan; responder yang bekerja.</p>
+      <div id="swarm-groups"></div>
+    </section>
+  </main>
+
+  <nav id="tabs" aria-label="Navigasi workspace">
+    <button type="button" data-tab="terminal" class="active">Terminal</button>
+    <button type="button" data-tab="changes">Changes</button>
+    <button type="button" data-tab="files">Files</button>
+    <button type="button" data-tab="browse">Browse</button>
+    <button type="button" data-tab="swarm">Swarm</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>Padanan orisinal IT Agenty. Bukan produk, kode, atau merek TerminaLLM. Hanya loopback.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

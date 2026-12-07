@@ -1,0 +1,46 @@
+{
+  "spdx": "SPDX-License-Identifier: Tom05ivier-commits-1.0",
+  "copyright": "Copyright (c) 2026 Tomi vier",
+  "license": "Tom05ivier-commits-1.0",
+  "owner": "Tomi vier",
+  "version": 1,
+  "schema": "tom05-opencode-peers/1",
+  "note": "Daftar instansi OpenCode rekan (Termux/Android dan Poxet/Linux). Tidak ada kredensial di berkas ini; token diambil dari environment saat relay dan tidak pernah dicetak.",
+  "defaults": {
+    "health": "/",
+    "timeout_seconds": 5,
+    "port": 4096
+  },
+  "peers": [
+    {
+      "name": "termux",
+      "kind": "android-termux",
+      "host": "127.0.0.1",
+      "port": 42971,
+      "url": "http://127.0.0.1:42971",
+      "health": "/",
+      "status": "terdeteksi",
+      "catatan": "OpenCode serve di perangkat Android/Termux. Probe memakai / karena /api/health menolak permintaan tanpa autentikasi."
+    },
+    {
+      "name": "poxet",
+      "kind": "linux",
+      "host": "poxet.local",
+      "port": 4096,
+      "url": "http://poxet.local:4096",
+      "health": "/",
+      "status": "belum_terhubung",
+      "catatan": "Alamat host/port belum diberikan. Jalankan opencode serve --hostname 0.0.0.0 --port 4096 di mesin poxet, lalu daftarkan ulang dengan perintah add."
+    },
+    {
+      "name": "data",
+      "kind": "remote-tailscale",
+      "host": "opencode-data.tailda7c23.ts.net",
+      "port": 443,
+      "url": "https://opencode-data.tailda7c23.ts.net",
+      "health": "/api/info",
+      "status": "terdaftar",
+      "catatan": "OpenCode serve remote via Tailscale; butuh password/OAuth, tidak disimpan di berkas ini."
+    }
+  ]
+}
